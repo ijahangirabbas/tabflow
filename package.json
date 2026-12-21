@@ -1,0 +1,31 @@
+{
+  "name": "tabflow",
+  "private": true,
+  "version": "1.0.2",
+  "type": "module",
+  "scripts": {
+    "dev": "node init && vite",
+    "build": "node init && tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "package": "npm test && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-store.ps1"
+  },
+  "dependencies": {
+    "dotenv": "^8.2.0",
+    "lucide-react": "^1.25.0",
+    "node-fetch": "^3.3.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.2.2",
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "oxlint": "^1.71.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

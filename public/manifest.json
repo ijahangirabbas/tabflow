@@ -1,0 +1,102 @@
+{
+  "manifest_version": 3,
+  "name": "TabFlow",
+  "version": "1.0.2",
+  "description": "Keyboard-first MRU tab switcher with saved workspaces, recovery snapshots, duplicate review, and local-only privacy.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "idle",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "24": "icons/icon-24.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "TabFlow - return to your recent tabs"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "24": "icons/icon-24.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "toggle-tab": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "Previous tab (Alt+S; press again to toggle back)"
+    },
+    "jump-back-1": {
+      "description": "Previous tab (optional second shortcut, e.g. Alt+Shift+1)"
+    },
+    "show-recent": {
+      "description": "Open tab trail: type a number, then Enter"
+    },
+    "show-search": {
+      "description": "Search open tabs using command palette"
+    },
+    "jump-back-2": {
+      "description": "Jump to previous tab number 2",
+      "suggested_key": {
+        "default": "Alt+Shift+2",
+        "mac": "Alt+Shift+2"
+      }
+    },
+    "jump-back-3": {
+      "description": "Jump to previous tab number 3",
+      "suggested_key": {
+        "default": "Alt+Shift+3",
+        "mac": "Alt+Shift+3"
+      }
+    },
+    "jump-back-4": {
+      "description": "Jump to previous tab number 4"
+    },
+    "jump-back-5": {
+      "description": "Jump to previous tab number 5"
+    },
+    "jump-back-6": {
+      "description": "Jump to previous tab number 6"
+    },
+    "jump-back-7": {
+      "description": "Jump to previous tab number 7"
+    },
+    "jump-back-8": {
+      "description": "Jump to previous tab number 8"
+    },
+    "jump-back-9": {
+      "description": "Jump to previous tab number 9"
+    },
+    "open-dashboard": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Open or focus the TabFlow dashboard"
+    }
+  },
+  "minimum_chrome_version": "102",
+  "incognito": "not_allowed",
+  "optional_permissions": [
+    "sessions"
+  ]
+}

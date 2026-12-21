@@ -1,0 +1,32 @@
+# Manual Chrome QA before publishing
+
+These checks have not been run against an installed extension in this session.
+
+1. Build with `npm test`; load `dist` unpacked. Check the service-worker console for errors. Confirm the first-run shortcuts page opens only on a fresh install, not on updates.
+2. Open three HTTPS tabs A/B/C, visit A then B then C. Alt+S returns B. Assign the optional trail key Alt+Shift+Space in Chrome. Visit C again; Alt+Shift+Space, 2, Enter returns A. The current tab is excluded. On Chrome 121+, the initial trail is seeded from Chrome last-accessed timestamps; older versions learn visited tabs. Test a 12-tab rank with two digits. Test 0 and an out-of-range rank, Backspace, arrows, Shift+Tab and Escape. Verify previous focus is restored when dismissing.
+3. Assign a search shortcut in Chrome, then use it to search by title, hostname and multiple words, including numeric text. Check Enter, mouse, non-English input and no-result states. Open tabs in two windows and verify focus goes to the selected tab's window.
+4. Inspect extension permissions: no persistent all-sites content script or host permission. On a freshly loaded site, invoke the overlay and confirm `activeTab` grants injection. Repeat after navigating to a different origin. It should load on demand without duplicate listeners.
+5. Invoke shortcuts from chrome://settings, a new tab, the Web Store and PDF viewer. Verify a portal fallback opens when injection is disallowed. Its displayed ranks refer to the portal's own trail. Verify no uncaught error and no claim that the overlay runs everywhere.
+6. Introduce a shortcut conflict in Chrome settings. Reload the portal and verify Unassigned appears. Use Customize keys to repair it. Verify Chrome-focused behavior on Windows, Linux and macOS; OS-reserved keys may win.
+7. Fresh install: activity off. Switch/open/close tabs and confirm no analytics appears. Enable tracking, use two sites, leave Chrome, idle/lock and return. Check minute checkpoints, query/fragment removal and approximate active duration. Disable it and verify totals stop changing.
+8. Test midnight and local time-zone changes, sleep/wake, rapid tab switches, navigation and closing an active tab. Terminate the service worker, invoke a command and ensure the trail survives suspension. Restart Chrome and confirm no stale tab IDs or old clocks are used.
+9. Test reduced retention with date-bucket fixtures. Verify all derived totals and timeline expire. Export JSON, inspect fields, cancel deletion, then confirm activity deletion. Open tabs and settings should stay intact.
+10. Confirm incognito access cannot be enabled. Ensure no private-tab title, URL or event enters a search result, export or analytics bucket.
+11. Review light, dark and system modes at 1440px, 1024px and 390px; zoom 200%; keyboard only; screen reader. Ensure long titles truncate, form labels read correctly, errors are announced, focus is visible, and no action depends only on color.
+12. Profile with 50/200/500 tabs. Measure command-to-overlay latency, search keystroke latency, queue length, memory, storage writes and quota handling. Establish actual release budgets from measured results.
+
+13. Visit A, B, C, D in order. Alt+Shift+2 should select B. Return to D, then verify Alt+Shift+3 against the currently displayed trail. Assign jump 4–9 manually and verify a rank beyond the trail is a harmless no-op. Confirm exactly four commands have default suggestions.
+
+## Workspace/recovery release checks
+
+14. Save selected tabs from two windows as a workspace. Exclude an internal and private tab. Rename it without replacing tabs; then explicitly replace its selection. Verify the saved list, pin states, note and color survive restart. Delete a workspace only after confirmation; its currently open tabs must remain.
+15. Open a workspace with a subset selected. Verify exact URL reuse, query-string distinctions, optional new windows and pin restoration. Cancel during a larger restore; existing and newly opened tabs remain. Simulate a closed window or tab-create failure and confirm accurate opened/reused/failed counts. Terminate the worker and check checkpoint resumption.
+16. Enable automatic recovery, verify immediate capture and the selected interval. Confirm unchanged states do not produce another automatic copy, while manual copies do. Disable automatic capture; existing copies remain until expiry. Test 20-copy retention, physical expiry, more than 200 web tabs, and the 3 MB library bound. Failure must remain visible and must not silently truncate.
+17. Review duplicate groups with different query parameters, pinned tabs, playing audio, current tabs in other windows, and a tab that navigates after selection. Verify a recovery copy exists before any selected copy closes and at least one unselected exact-address copy survives. Inspect unsaved-form messaging and cancellation. Cleanup must stop if backup fails.
+18. Enable recently closed access, test declining the permission, granting it, reopening both a tab and a window, stale entries, and removing access. Confirm it is optional in the manifest and that only the local recent-session API is queried. Private and unsupported sessions must be absent.
+19. The dev-only synthetic UI fixture at `/tests/ui-fixture.html` is for layout and interaction QA; verify it is absent from `dist` and never displays as the production home page.
+
+20. In version 1.0.2, Alt+Shift+D opens or focuses the dashboard, including after its tab is closed. Verify exactly four suggested defaults (Alt+S, Alt+Shift+2, Alt+Shift+3, Alt+Shift+D). Existing assignments can differ; check actual keys in Extension status. Close the dashboard, visit tabs, allow the worker to suspend, and invoke numeric switching without reopening the dashboard.
+21. Open and focus the dashboard repeatedly from the popup, command and restricted-page fallback. Only one dashboard should be reused. Ensure the last command error, pin state and checkpoint status match Chrome. Test an idle-reported activation and rapid tab switching.
+
+21. Confirm Previous tab is bound to Alt+S in Chrome shortcut settings (existing installs may retain the old mapping). With the dashboard closed, visit A then B and press Alt+S repeatedly: A/B/A/B. Repeat after worker suspension and browser restart. Verify the popup shows the actual binding. Optionally bind Alt+Shift+1 to the alternate previous-tab command.

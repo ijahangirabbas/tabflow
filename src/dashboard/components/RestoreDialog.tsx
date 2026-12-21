@@ -1,0 +1,14 @@
+import { useState } from 'react';
+import { ArrowUpRight, CopyCheck } from 'lucide-react';
+import { Modal } from './Modal';
+import { SavedTabs } from './SavedTabs';
+import { request } from '../../shared/client';
+import type { SavedTab } from '../../features/library/model';
+export function RestoreDialog({ collection, kind, run, onClose }: { collection: { id: string; name?: string; tabs: SavedTab[] }; kind: 'workspace' | 'snapshot'; run: (task: () => Promise<unknown>, success?: string) => Promise<void>; onClose: () => void }) {
+  const [selected, setSelected] = useState(new Set(collection.tabs.map((_, i) => i)));
+  const [reuse, setReuse] = useState(true);
+  const [separateWindows, setSeparateWindows] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  return <Modal title={kind === 'workspace' ? `Open ${collection.name}` : 'Restore snapshot'} description="Review what will open. Your current tabs stay open." onClose={onClose} wide><div className="selection-toolbar"><span>{selected.size} of {collection.tabs.length} tabs selected</span><button className="text-button" onClick={() => setSelected(selected.size === collection.tabs.length ? new Set() : new Set(collection.tabs.map((_, i) => i)))}>{selected.size === collection.tabs.length ? 'Deselect all' : 'Select all'}</button></div><div className="restore-list"><SavedTabs tabs={collection.tabs} selected={selected} onToggle={index => setSelected(previous => { const next = new Set(previous); if (next.has(index)) next.delete(index); else next.add(index); return next; })} /></div><div className="restore-options"><label><input type="checkbox" checked={reuse} onChange={e => setReuse(e.target.checked)} /><span><strong>Reuse tabs that are already open</strong><small>Match the full address, including query parameters.</small></span><CopyCheck size={18} /></label><label><input type="checkbox" checked={separateWindows} onChange={e => setSeparateWindows(e.target.checked)} /><span><strong>Restore saved window layout</strong><small>Create a new window for each saved window.</small></span></label></div><p className="fine-print">Reopens saved addresses and pinned state. Unsaved forms, login sessions, tab groups and page position are not restored.</p>{error && <p className="inline-error" role="alert">{error}</p>}<div className="modal-footer"><button className="button" onClick={onClose}>Cancel</button><button className="button primary" disabled={!selected.size || submitting} onClick={() => { setSubmitting(true); void run(async () => { try { await request('restoreCollection', { kind, id: collection.id, indices: [...selected], reuse, separateWindows }); onClose(); } catch (e) { setError(e instanceof Error ? e.message : 'Restore failed.'); } finally { setSubmitting(false); } }); }}>Open {selected.size} tabs<ArrowUpRight size={15} /></button></div></Modal>;
+}
