@@ -1,17 +1,17 @@
 # Chrome Web Store Listing & Submission Guide
 
-Review every item below before uploading `release/tabflow-v1.0.2.zip` in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
+Review every item below before uploading `release/tabflow-v1.0.3.zip` in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
 ---
 
 ## 1. Store Listing Copy
 
-- **Extension Name:** `TabFlow`
+- **Extension Name:** `TabFlow: Switch to Previous Tab & Workspaces` (44 / 45 chars)
   - *Note:* Other extensions in the ecosystem use similar names (see [PRODUCTION_REVIEW.md](PRODUCTION_REVIEW.md)). Confirm trademark/brand availability before final publication.
 - **Category:** Productivity → Workflow & Planning (or Tools)
 - **Language:** English
-- **Short Description (116 / 132 chars):**
-  > Keyboard-first MRU tab switcher with saved workspaces, recovery snapshots, duplicate review, and local-only privacy.
+- **Short Description (120 / 132 chars):**
+  > Keyboard shortcut to jump back to your previous tab, plus saved workspaces, snapshots, and duplicate review. Local-only.
 
 ### Detailed Description
 ```text
@@ -113,5 +113,5 @@ Confirm carefully against [PRIVACY.md](../PRIVACY.md):
 - [ ] Push this repo to `https://github.com/ijahangirabbas/tabflow`, enable GitHub Pages (`main` → `/docs`), and enter **`https://ijahangirabbas.github.io/tabflow/privacy.html`** in the Developer Dashboard.
 - [ ] Capture 3–5 clean **1280×800** screenshots from the real installed extension (avoid showing personal tabs/emails).
 - [ ] Confirm brand name availability (`TabFlow`) and enter support email `thejeemlabs@gmail.com` in the Developer Dashboard.
-- [ ] Run `npm run package` to generate a fresh `release/tabflow-v1.0.2.zip` (built strictly from `dist/`) and verify `release/tabflow-v1.0.2.sha256`.
-- [ ] Upload `release/tabflow-v1.0.2.zip` in the Developer Dashboard and complete verification.
+- [ ] Run `npm run package` to generate a fresh `release/tabflow-v1.0.3.zip` (built strictly from `dist/`) and verify `release/tabflow-v1.0.3.sha256`.
+- [ ] Upload `release/tabflow-v1.0.3.zip` in the Developer Dashboard and complete verification.

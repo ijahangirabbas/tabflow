@@ -3,8 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TabFlow — Keyboard Tab Switcher &amp; Local Workspaces</title>
+    <title>TabFlow — Keyboard-First Previous Tab Switcher &amp; Workspaces for Chrome</title>
+    <meta name="description" content="TabFlow is a keyboard-first Chrome extension for switching to previous tabs across windows, saving workspaces, reviewing duplicates, and recovering snapshots. Alt+S returns to the previous tab. Local-only privacy, no account." />
+    <link rel="canonical" href="https://ijahangirabbas.github.io/tabflow/" />
     <link rel="icon" type="image/png" href="./icon-128.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TabFlow" />
+    <meta property="og:title" content="TabFlow — Keyboard-First Previous Tab Switcher &amp; Workspaces for Chrome" />
+    <meta property="og:description" content="Return to your previous Chrome tab with Alt+S, jump to the 2nd and 3rd most recent tabs across windows, and keep workspaces local. No account required." />
+    <meta property="og:url" content="https://ijahangirabbas.github.io/tabflow/" />
+    <meta property="og:image" content="https://ijahangirabbas.github.io/tabflow/icon-128.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TabFlow — Keyboard-First Previous Tab Switcher &amp; Workspaces for Chrome" />
+    <meta name="twitter:description" content="Keyboard-first previous tab switcher and local workspaces for Chrome. Install from the Chrome Web Store." />
+    <meta name="twitter:image" content="https://ijahangirabbas.github.io/tabflow/icon-128.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TabFlow",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "description": "Keyboard-first Chrome extension for previous-tab switching across windows, saved workspaces, recovery snapshots, and duplicate tab review. Local-only privacy with no account.",
+        "url": "https://www.jahangirabbas.com/tabflow",
+        "downloadUrl": "https://chromewebstore.google.com/detail/tabflow/mhibinnmahppiepmfobjjieomigpoobm",
+        "installUrl": "https://chromewebstore.google.com/detail/tabflow/mhibinnmahppiepmfobjjieomigpoobm",
+        "image": "https://ijahangirabbas.github.io/tabflow/icon-128.png",
+        "softwareVersion": "1.0.3",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Jeem Labs",
+          "email": "thejeemlabs@gmail.com"
+        }
+      }
+    </script>
     <style>
       :root {
         font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -19,9 +56,7 @@
       body {
         margin: 0;
         min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 32px 18px;
+        padding: 32px 18px 48px;
         background:
           radial-gradient(circle at 12% 8%, rgba(84, 134, 255, 0.28) 0%, transparent 50%),
           radial-gradient(circle at 88% 18%, rgba(45, 212, 191, 0.22) 0%, transparent 48%),
@@ -36,8 +71,9 @@
         }
       }
       .card {
-        max-width: 560px;
+        max-width: 680px;
         width: 100%;
+        margin: 0 auto;
         text-align: center;
         padding: 40px 36px;
         border-radius: 22px;
@@ -61,13 +97,13 @@
         box-shadow: 0 14px 36px rgba(43, 89, 230, 0.34);
       }
       h1 { font-size: 32px; letter-spacing: -0.7px; margin: 20px 0 10px; }
-      p { font-size: 15px; line-height: 1.65; opacity: 0.84; margin: 0 0 24px; }
+      .lede { font-size: 16px; line-height: 1.65; opacity: 0.88; margin: 0 0 24px; }
       .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 11px 20px;
+        padding: 12px 20px;
         border-radius: 11px;
         font-size: 14px;
         font-weight: 600;
@@ -83,20 +119,78 @@
         background: rgba(43, 89, 230, 0.10);
         border: 1px solid rgba(43, 89, 230, 0.22);
       }
+      .features, .shortcuts {
+        text-align: left;
+        margin: 28px 0 0;
+        padding: 0;
+      }
+      h2 { font-size: 16px; margin: 0 0 10px; letter-spacing: -0.2px; }
+      ul { margin: 0; padding-left: 18px; }
+      li { margin: 8px 0; font-size: 14.5px; line-height: 1.55; opacity: 0.88; }
+      kbd {
+        font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+        font-size: 0.92em;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgba(43, 89, 230, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        kbd { background: rgba(125, 166, 255, 0.16); }
+      }
+      .links {
+        margin-top: 24px;
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      a { color: #2b59e6; font-weight: 600; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      @media (prefers-color-scheme: dark) {
+        a { color: #7da6ff; }
+      }
       footer { margin-top: 26px; font-size: 12.5px; opacity: 0.68; }
+      @media (max-width: 640px) {
+        body { padding: 20px 12px 36px; }
+        .card { padding: 28px 20px; border-radius: 16px; }
+        h1 { font-size: 26px; }
+      }
     </style>
   </head>
   <body>
     <main class="card">
       <img class="logo" src="./icon-128.png" alt="TabFlow logo" />
       <h1>TabFlow</h1>
-      <p>
-        Keyboard-first Chrome tab switcher with saved workspaces, opt-in recovery snapshots, duplicate review, and local-only privacy.
+      <p class="lede">
+        Keyboard-first previous tab switcher and local workspaces for Chrome. Press Alt+S to return to the tab you just used, jump across windows, and keep everything on your device. No account required.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="./privacy.html">Privacy Policy</a>
-        <a class="btn btn-ghost" href="mailto:thejeemlabs@gmail.com">Support</a>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/tabflow/mhibinnmahppiepmfobjjieomigpoobm">Install on Chrome Web Store</a>
+        <a class="btn btn-ghost" href="./privacy.html">Privacy Policy</a>
       </div>
+      <section class="shortcuts" aria-labelledby="shortcuts-heading">
+        <h2 id="shortcuts-heading">Keyboard shortcuts</h2>
+        <ul>
+          <li><kbd>Alt+S</kbd> — return to the previous active tab</li>
+          <li><kbd>Alt+Shift+2</kbd> / <kbd>Alt+Shift+3</kbd> — jump to the 2nd and 3rd most recent tabs across windows</li>
+          <li><kbd>Alt+Shift+D</kbd> — open or focus the TabFlow dashboard</li>
+        </ul>
+      </section>
+      <section class="features" aria-labelledby="features-heading">
+        <h2 id="features-heading">Core features</h2>
+        <ul>
+          <li>Saved workspaces for named tab collections</li>
+          <li>Opt-in recovery snapshots</li>
+          <li>Duplicate tab review before closing copies</li>
+          <li>100% local-only privacy with no account</li>
+        </ul>
+      </section>
+      <nav class="links" aria-label="TabFlow links">
+        <a href="https://www.jahangirabbas.com/tabflow">Product page</a>
+        <a href="https://github.com/ijahangirabbas/tabflow">GitHub repository</a>
+        <a href="mailto:thejeemlabs@gmail.com">Support</a>
+      </nav>
       <footer>Jeem Labs · thejeemlabs@gmail.com</footer>
     </main>
   </body>
