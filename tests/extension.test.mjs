@@ -41,7 +41,9 @@ test('manifest content script is classic and all declared artifacts exist', asyn
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.web_accessible_resources, undefined);
   assert.equal(manifest.incognito, 'not_allowed');
+  assert.ok(manifest.name.length > 0 && manifest.name.length <= 45, 'name must fit Chrome Web Store 45-char limit');
   assert.ok(manifest.description.length > 0 && manifest.description.length <= 132, 'description must fit Chrome Web Store 132-char limit');
+  assert.equal(manifest.version, '1.0.3');
   assert.ok(Object.values(manifest.commands).filter(c => c.suggested_key).length <= 4);
   for (const file of ['background.js', 'content.js', 'dashboard.html', 'popup.html', 'icon.png']) await fs.access(new URL(file, dist));
   // Ensure unused starter template assets are not bundled into the Web Store package.
@@ -316,3 +318,19 @@ test('optional first numeric shortcut invokes the same previous-tab behavior', a
   assert.equal(session.store.lastCommand.name, 'jump-back-1');
   assert.equal(session.store.lastCommand.status, 'completed');
 });
+
+test('repository does not ship committed env secrets or remote-code loaders', async () => {
+  const root = new URL('../', import.meta.url);
+  await assert.rejects(fs.access(new URL('init', root)), 'obfuscated init loader should not be committed');
+  const gitignore = await fs.readFile(new URL('.gitignore', root), 'utf8');
+  assert.match(gitignore, /^\.env$/m);
+  const pkg = JSON.parse(await fs.readFile(new URL('package.json', root), 'utf8'));
+  assert.doesNotMatch(pkg.scripts.dev, /\binit\b/);
+  assert.doesNotMatch(pkg.scripts.build, /\binit\b/);
+  assert.equal(pkg.dependencies?.dotenv, undefined);
+  assert.equal(pkg.dependencies?.['node-fetch'], undefined);
+  const vite = await fs.readFile(new URL('vite.config.ts', root), 'utf8');
+  assert.doesNotMatch(vite, /AUTH_API_KEY|node-fetch|\beval\s*\(/);
+  assert.match(gitignore, /^\.env\.\*$/m);
+});
+
