@@ -27,7 +27,7 @@ const changed = event();
 const read = async (keys: string[] | string | null) => structuredClone(keys === null ? storage : Object.fromEntries((Array.isArray(keys) ? keys : [keys]).filter(key => key in storage).map(key => [key, storage[key]])));
 const chromeMock = {
   runtime: { id: 'ui-fixture', getURL: (file: string) => file, sendMessage: async ({ action, data }: any) => {
-    if (action === 'getDiagnostics') return { version: '1.0.2', extensionId: 'ui-fixture', checkpointReady: true, pinned: true, recentTabCount: tabs.length - 1, commands: [{ name: 'open-dashboard', shortcut: 'Alt+Shift+D' }, { name: 'toggle-tab', shortcut: 'Alt+S' }, { name: 'jump-back-2', shortcut: 'Alt+Shift+2' }, { name: 'jump-back-3', shortcut: 'Alt+Shift+3' }, { name: 'show-recent', shortcut: '' }], lastCommand: null };
+    if (action === 'getDiagnostics') return { version: '1.0.3', extensionId: 'ui-fixture', checkpointReady: true, pinned: true, recentTabCount: tabs.length - 1, commands: [{ name: 'open-dashboard', shortcut: 'Alt+Shift+D' }, { name: 'toggle-tab', shortcut: 'Alt+S' }, { name: 'jump-back-2', shortcut: 'Alt+Shift+2' }, { name: 'jump-back-3', shortcut: 'Alt+Shift+3' }, { name: 'show-recent', shortcut: '' }], lastCommand: null };
     if (action === 'getRecentTabs') return { tabs };
     if (action === 'getLibrary') return { library, restoreProgress: storage.restoreProgress };
     if (action === 'saveSettings') { storage.settings = data; changed.emit(); return { success: true }; }

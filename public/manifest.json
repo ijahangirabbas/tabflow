@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "TabFlow",
-  "version": "1.0.2",
-  "description": "Keyboard-first MRU tab switcher with saved workspaces, recovery snapshots, duplicate review, and local-only privacy.",
+  "name": "TabFlow: Switch to Previous Tab & Workspaces",
+  "version": "1.0.3",
+  "description": "Keyboard shortcut to jump back to your previous tab, plus saved workspaces, snapshots, and duplicate review. Local-only.",
   "permissions": [
     "tabs",
     "storage",
